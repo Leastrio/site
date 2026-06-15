@@ -1,0 +1,37 @@
+# fly.toml app configuration file generated for leastr-io on 2026-02-12T22:34:25-07:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'leastr-io'
+primary_region = 'dfw'
+kill_signal = 'SIGTERM'
+
+[build]
+
+[env]
+  DATABASE_PATH = "/mnt/db/leastrio.db"
+  PHX_HOST = 'leastr-io.fly.dev'
+  PORT = '8080'
+
+[mounts]
+  source="db"
+  destination="/mnt/db"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+  [http_service.concurrency]
+    type = 'connections'
+    hard_limit = 1000
+    soft_limit = 1000
+
+[[vm]]
+  memory = '512mb'
+  cpus = 1
+  memory_mb = 512

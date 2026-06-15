@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --animate-fall: fall linear forwards;
+
+  @keyframes fall {
+    from {
+      transform: translateY(-10%);
+      opacity: 1;
+    }
+
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+}
