@@ -33,6 +33,15 @@
     })
   );
   const tags_fmt = $derived(new Intl.ListFormat(undefined, {type: "unit"}).format(data.post.tags));
+  
+  const reading_time = $derived(
+    Math.max(
+      1,
+      Math.ceil(
+        (data.post.content.trim().split(/\s+/).length) / 225
+      )
+    )
+  );
 </script>
 
 
@@ -57,7 +66,7 @@
     <RoughBox className="mb-8" strokeColor="#98d8aa">
       <div class="bg-[#e8f5e8] px-5 py-3">
         <p class="text-sm text-[#2d2d2d]">
-          {date_fmt} • Tags: 
+          {date_fmt} • ~{reading_time} min read • Tags: 
           {#each data.post.tags as tag, i}
             <a class="relative text-[#1a5c1a] hover:text-[#0d2d0d]" href={`/tags/${tag}`}>{tag}</a>{i < data.post.tags.length - 1 ? ", " : ""}
           {/each}
