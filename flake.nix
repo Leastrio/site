@@ -16,11 +16,13 @@
 
         elixir = pkgs.beam.packages.${erlangVersion}.${elixirVersion};
         erlang = pkgs.beam.interpreters.${erlangVersion};
-      in rec {
+        expert = pkgs.beam.packages.${erlangVersion}.expert;
+      in {
         devShells.default = pkgs.mkShell {
           buildInputs = [
             elixir
             erlang
+            expert
             pkgs.nodejs
             pkgs.tailwindcss_4
             pkgs.watchman

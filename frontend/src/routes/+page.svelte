@@ -12,6 +12,7 @@
   ];
 
   const projects = [
+    { name: "Encore", href: "https://encoreapp.fm" },
     { name: "Anti Ghost Ping", href: "https://discord.com/api/oauth2/authorize?client_id=699522828147490826&permissions=274878187648&scope=bot" },
     { name: "Shaco", href: "https://github.com/Leastrio/Shaco" },
     { name: "Dolos", href: "https://github.com/Leastrio/Dolos" },
