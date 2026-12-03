@@ -30,3 +30,5 @@ leastrio-*.tar
 /.lexical/
 
 /priv/static/_app/
+
+*.db*

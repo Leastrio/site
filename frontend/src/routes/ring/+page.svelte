@@ -5,7 +5,7 @@
 
   let { data } = $props();
   let width = 640;
-  let height = 400;
+  let height = 350;
 
   let container;
 
@@ -18,7 +18,12 @@
       .attr("viewBox", `0 0 ${width} ${height}`)
       .attr("cursor", "default")
 
-    const nodes = data.domains.map(d => ({ id: d }))
+    const R = 120
+    const nodes = data.domains.map((d, i) => {
+      const a = (2 * Math.PI * i) / data.domains.length - Math.PI / 2
+      return { id: d, x: width / 2 + R * Math.cos(a), y: height / 2 + R * Math.sin(a) }
+    })
+    
     const links = nodes.map((node, idx) => ({
       source: node.id,
       target: nodes[(idx + 1) % nodes.length].id
@@ -29,7 +34,7 @@
       .force("link", d3.forceLink(links).id(d => d.id).distance(80))
       .force("x", d3.forceX(width / 2))
       .force("y", d3.forceY(height / 2))
-      .force("radial", d3.forceRadial(120, width/2, height/2))
+      .force("radial", d3.forceRadial(190, width/2, height/2))
       .on("tick", ticked)
 
     const link = svg.append("g")

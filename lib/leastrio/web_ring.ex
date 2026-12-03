@@ -2,7 +2,7 @@ defmodule Leastrio.WebRing do
   @domains ~w(
     leastr.io
     chaecomplex.xyz
-    tralfamadore.dev
+    zpashakhan.com
   )
 
   @domains_length length(@domains)
