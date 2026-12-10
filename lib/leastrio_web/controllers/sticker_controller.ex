@@ -4,15 +4,24 @@ defmodule LeastrioWeb.StickerController do
   alias Leastrio.Repo
   import Ecto.Query
 
+  plug LeastrioWeb.Plugs.RateLimit,
+       [bucket: :stickers_min, limit: 5, per: 60_000] when action == :create
+
+  plug LeastrioWeb.Plugs.RateLimit,
+       [bucket: :stickers_day, limit: 50, per: 86_400_000] when action == :create
+
   def get(conn, _params) do
-    stickers = 
-      from(s in Sticker, select: %{
-        sticker: s.sticker,
-        x: s.x,
-        y: s.y,
-        rot: s.rot,
-        scale: s.scale
-      })
+    stickers =
+      from(s in Sticker,
+        select: %{
+          id: s.id,
+          sticker: s.sticker,
+          x: s.x,
+          y: s.y,
+          rot: s.rot,
+          scale: s.scale
+        }
+      )
       |> Repo.all()
 
     json(conn, stickers)
@@ -20,9 +29,14 @@ defmodule LeastrioWeb.StickerController do
 
   def place(conn, params) do
     changeset = Sticker.changeset(%Sticker{}, params)
+
     case Repo.insert(changeset) do
-      {:ok, _sticker} -> json(conn, :ok)
-      {:error, changeset} -> 
+      {:ok, saved} ->
+        sticker = Map.take(saved, [:id, :sticker, :x, :y, :rot, :scale])
+        LeastrioWeb.Endpoint.broadcast("stickers:wall", "new_sticker", sticker)
+        json(conn, sticker)
+
+      {:error, changeset} ->
         conn
         |> put_status(:unprocessable_entity)
         |> json(%{

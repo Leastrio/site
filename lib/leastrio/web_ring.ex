@@ -11,14 +11,15 @@ defmodule Leastrio.WebRing do
     @domains
   end
 
-  def next(domain) do
-    idx = Enum.find_index(@domains, fn x -> x == domain end)
-    Enum.at(@domains, rem((idx + 1), @domains_length))
-  end
+  def next(domain), do: step(domain, 1)
 
-  def previous(domain) do
-    idx = Enum.find_index(@domains, fn x -> x == domain end)
-    Enum.at(@domains, rem((idx - 1), @domains_length))
+  def previous(domain), do: step(domain, -1)
+
+  defp step(domain, offset) do
+    case Enum.find_index(@domains, &(&1 == domain)) do
+      nil -> hd(@domains)
+      idx -> Enum.at(@domains, Integer.mod(idx + offset, @domains_length))
+    end
   end
 
   def random(domain) do

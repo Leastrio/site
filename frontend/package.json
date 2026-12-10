@@ -16,7 +16,6 @@
 		"@sveltejs/vite-plugin-svelte": "^6.2.4",
 		"@tailwindcss/typography": "^0.5.19",
 		"@tailwindcss/vite": "^4.1.18",
-		"mdsvex": "^0.12.7",
 		"svelte": "^5.49.2",
 		"tailwindcss": "^4.1.18",
 		"vite": "^7.3.1"
@@ -27,6 +26,7 @@
 		"highlight.js": "^11.11.1",
 		"marked": "^18.0.0",
 		"marked-highlight": "^2.2.4",
+		"phoenix": "^1.8.17",
 		"roughjs": "^4.6.6"
 	}
 }

@@ -25,10 +25,17 @@ defmodule LeastrioWeb.Router do
 
     get "/posts", PostController, :index
     get "/posts/:slug", PostController, :show
-    get "/tags/:tag", PostController, :tag
+
+    get "/now", NowPlayingController, :show
 
     get "/stickers", StickerController, :get
     post "/stickers", StickerController, :place
+
+    post "/visit", VisitController, :create
+  end
+
+  scope "/", LeastrioWeb do
+    get "/feed.xml", FeedController, :index
   end
 
   scope "/", LeastrioWeb do

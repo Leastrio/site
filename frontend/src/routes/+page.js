@@ -1,6 +1,8 @@
 export async function load({ fetch }) {
-  const res = await fetch("/api/posts");
-  const posts = await res.json();
+  const [posts, now] = await Promise.all([
+    fetch("/api/posts").then((r) => r.json()),
+    fetch("/api/now").then((r) => r.json()).catch(() => ({ track: null })),
+  ]);
 
-  return { posts };
+  return { posts, track: now.track };
 }

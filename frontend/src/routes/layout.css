@@ -1,6 +1,21 @@
 @import 'tailwindcss';
 @plugin "@tailwindcss/typography";
 
+@custom-variant night (&:where(.night, .night *));
+
+html {
+  background: #fff5eb;
+}
+
+html:has(.night) {
+  background: #1f1b2e;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
 @theme {
   --animate-fall: fall linear forwards;
 
@@ -16,3 +31,25 @@
     }
   }
 }
+
+::view-transition-group(*) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-old(root) {
+  animation: 160ms ease-out both vt-out;
+}
+
+::view-transition-new(root) {
+  animation: 300ms cubic-bezier(0.2, 0.8, 0.3, 1) both vt-in;
+}
+
+@keyframes vt-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(12px) rotate(-0.3deg); }
+}
+

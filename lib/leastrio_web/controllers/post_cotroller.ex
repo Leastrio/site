@@ -12,11 +12,4 @@ defmodule LeastrioWeb.PostController do
       post -> json(conn, post)
     end
   end
-
-  def tag(conn, %{"tag" => tag}) do
-    case Leastrio.Blog.get_tag(tag) do
-      [] -> conn |> put_status(404) |> json(%{error: "Tag not found"})
-      posts -> json(conn, posts)
-    end
-  end
 end

@@ -31,4 +31,10 @@
   });
 </script>
 
-<div on:click|preventDefault|stopPropagation bind:this={emojiPickerEl} role="button" tabindex="0"></div>
+<!-- svelte-ignore a11y_click_events_have_key_events -->
+<div
+  onclick={(e) => { e.preventDefault(); e.stopPropagation(); }}
+  bind:this={emojiPickerEl}
+  role="button"
+  tabindex="0"
+></div>

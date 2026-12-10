@@ -4,6 +4,12 @@ import adapter from '@sveltejs/adapter-static';
 const config = {
   kit: {
     adapter: adapter({ pages: '../priv/static', fallback: "200.html" }),
+    prerender: {
+      handleHttpError: ({ path, message }) => {
+        if (path === "/feed.xml") return;
+        throw new Error(message);
+      }
+    },
     paths: {
       relative: false
     }

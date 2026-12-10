@@ -44,7 +44,8 @@ defmodule Leastrio.MixProject do
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
       {:ecto_sql, "~> 3.0"},
-      {:ecto_sqlite3, "~> 0.17"}
+      {:ecto_sqlite3, "~> 0.17"},
+      {:req, "~> 0.5"}
     ]
   end
 
@@ -57,7 +58,7 @@ defmodule Leastrio.MixProject do
   defp aliases do
     [
       setup: ["deps.get", "ecto.setup"],
-      "frontend.build": [~s|run -e 'System.cmd("npm", ["build"], cd: "frontend")'|],
+      "frontend.build": ["cmd --cd frontend npm run build"],
       precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"]
     ]
   end

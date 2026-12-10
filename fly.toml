@@ -11,7 +11,7 @@ kill_signal = 'SIGTERM'
 
 [env]
   DATABASE_PATH = "/mnt/db/leastrio.db"
-  PHX_HOST = 'leastr-io.fly.dev'
+  PHX_HOST = 'leastr.io'
   PORT = '8080'
 
 [mounts]

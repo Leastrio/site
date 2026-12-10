@@ -1,30 +1,28 @@
 <script>
   import rough from 'roughjs';
 
-  let { 
-    color = "#2d8a2d",
-  } = $props();
-  let container;
+  let { color = "#2d8a2d" } = $props();
   let svg;
-  let width = $state(0);
-  let height = $state(0);
 
   $effect(() => {
-      while (svg.firstChild) {
-        svg.removeChild(svg.firstChild)
-      }
+    while (svg.firstChild) {
+      svg.removeChild(svg.firstChild);
+    }
 
-      const rc = rough.svg(svg)
-      const line = rc.line(0, 4, 100, 4, {
-        stroke: color,
-        strokeWidth: 2,
-        roughness: 1.5,
-        bowing: 2
-      })
-
-      svg.appendChild(line);
-    })
-
+    const rc = rough.svg(svg);
+    svg.appendChild(rc.line(0, 4, 100, 4, {
+      stroke: color,
+      strokeWidth: 2,
+      roughness: 1.5,
+      bowing: 2,
+    }));
+  });
 </script>
 
-<svg bind:this={svg} class="absolute bottom-0 left-0 h-2 pointer-events-none overflow-visible w-full" viewBox="0 0 100 8" preserveAspectRatio="none"/>
+<svg
+  bind:this={svg}
+  class="absolute top-full left-0 -mt-0.5 h-2 w-full pointer-events-none overflow-visible"
+  viewBox="0 0 100 8"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+/>

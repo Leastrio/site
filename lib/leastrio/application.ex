@@ -11,11 +11,14 @@ defmodule Leastrio.Application do
       Leastrio.Repo,
       {Ecto.Migrator, repos: Application.fetch_env!(:leastrio, :ecto_repos)},
       {Phoenix.PubSub, name: Leastrio.PubSub},
-      # Start a worker by calling: Leastrio.Worker.start_link(arg)
-      # {Leastrio.Worker, arg},
-      # Start to serve requests, typically the last entry
+      Leastrio.Internals.ProcessWeb,
+      LeastrioWeb.Presence,
+      Leastrio.VisitorDedupe,
+      Leastrio.Internals.History,
+      Leastrio.Blog,
+      Leastrio.RateLimiter,
       LeastrioWeb.Endpoint,
-      Leastrio.Blog
+      Leastrio.NowPlaying
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html

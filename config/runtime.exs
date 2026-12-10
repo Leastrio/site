@@ -23,10 +23,14 @@ end
 config :leastrio, LeastrioWeb.Endpoint,
   http: [port: String.to_integer(System.get_env("PORT", "4000"))]
 
+config :leastrio, Leastrio.NowPlaying,
+  client_id: System.get_env("SPOTIFY_CLIENT_ID"),
+  client_secret: System.get_env("SPOTIFY_CLIENT_SECRET"),
+  refresh_token: System.get_env("SPOTIFY_REFRESH_TOKEN")
+
 if config_env() == :prod do
   database_path = System.get_env("DATABASE_PATH") || raise "DATABASE_PATH missing"
-  config :leastrio, Leastrio.Repo,
-    database: database_path
+  config :leastrio, Leastrio.Repo, database: database_path
 
   # The secret key base is used to sign/encrypt cookies and other secrets.
   # A default value is used in config/dev.exs and config/test.exs but you
@@ -46,6 +50,7 @@ if config_env() == :prod do
 
   config :leastrio, LeastrioWeb.Endpoint,
     url: [host: host, port: 443, scheme: "https"],
+    check_origin: ["https://leastr.io"],
     http: [
       # Enable IPv6 and bind on all interfaces.
       # Set it to  {0, 0, 0, 0, 0, 0, 0, 1} for local network only access.

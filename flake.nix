@@ -26,6 +26,7 @@
             pkgs.nodejs
             pkgs.tailwindcss_4
             pkgs.watchman
+            pkgs.tailwindcss-language-server
           ];
           ERL_AFLAGS = "-kernel shell_history enabled";
           TAILWIND_PATH = "${pkgs.lib.getExe pkgs.tailwindcss_4}";

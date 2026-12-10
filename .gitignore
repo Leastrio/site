@@ -28,7 +28,10 @@ leastrio-*.tar
 
 /.direnv/
 /.lexical/
+/.expert/
 
-/priv/static/_app/
+/priv/static/
 
 *.db*
+
+.env

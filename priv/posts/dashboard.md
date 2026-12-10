@@ -9,7 +9,7 @@ Ive been nearing the completion of a project ive been most excited to finish: a 
 
 This project sprouted as an idea back in December when I was looking at gadgets to add to my car and came across the [ScanGauge 3](https://www.scangauge.com/products/productsscangauge-iii/). It provides a wide range of vehicle telemetry, especially things like CVT temperatures that arent typically accessable anywhere on the car. I really wanted to get one, however the steep price of ***$270*** drew me away from it. So my next reasonable choice was to build my own, which in the end probably costed more than it wouldve to just buy one.
 
-# The Start
+## The Start
 My original idea was simple: to just display a few stats on a small screen.
 - CVT Temperature
 - Gear Ratio of my transmission (This one felt cool considering how CVTs work)
@@ -19,7 +19,7 @@ But as most projects I ended up adding a few more features like engine code scan
 
 ![the gauges](https://cdn.leastr.io/gauges.webp)
 
-# Tech Stack
+## Tech Stack
 I chose to build this project using Elixir as much as possible because im the most familiar with it. Even though Elixir is typically known for its strengths in distributed systems, it is quite capable in embedded aswell.
 
 The primary libraries I used was Nerves which provides utilities to make these embedded systems and to deploy them to hardware. For the UI I used Scenic, which is a declarative UI framework built for fixed screen devices such as embedded. As for the physical hardware, I went with a *Raspberry Pi 4B* and their *Raspberry Pi 5-Inch Touch Display 2*.
@@ -28,7 +28,7 @@ To interface with my car, I chose to use the [OBDLink EX](https://www.obdlink.co
 
 For the auxiliary lights, a friend designed a control board that allowed me to switch the lights using MOSFETs which also allow for dimming via PWM. 
 
-## OBD
+### OBD
 OBD-II is a protocol built on top of the CAN bus for providing diagnostic information to users. Its a very simple protocol, you query data and get data back. 
 
 For example, to read the engine RPM you send *Mode 1* (live data) with the PID for RPM: `01 0C`. The ECU then responds with something like `41 0C 1A F8`. 
@@ -53,7 +53,7 @@ cvt_temp = val - 50
 
 Engine code scanning followed a similar pattern however since that is a Mode 03 OBD-II command it wasnt as difficult. I ship a small SQLite database with the app that maps the diagnostic codes to something people can understand so that the dashboard can show exactly what it means.
 
-## Aux Lighting
+### Aux Lighting
 The lighting system was probably one of the more easier parts, it just took a while for the board to get designed and then all the parts to come. 
 
 I designed a simple and efficient 2 byte protocol between the Raspberry Pi and the microcontroller on the custom board:
