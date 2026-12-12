@@ -9,6 +9,10 @@
   import hljs from "highlight.js/lib/core";
   import { focus, toggle_focus } from "$lib/focus.svelte.js";
   import Toc from "$lib/components/toc.svelte";
+  import Keymap from "$lib/components/blog/keymap.svelte";
+  import Bytes from "$lib/components/blog/bytes.svelte";
+  import { mount, unmount } from "svelte";
+
 
   import elixir from "highlight.js/lib/languages/elixir";
   import nix from "highlight.js/lib/languages/nix";
@@ -46,6 +50,8 @@
 
   let { data } = $props();
 
+  const WIDGETS = { keymap: Keymap, bytes: Bytes };
+
   const esc = (s) =>
     s.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 
@@ -60,6 +66,7 @@
       emptyLangClass: "hljs",
       langPrefix: "hljs language-",
       highlight(code, lang) {
+        if (Object.hasOwn(WIDGETS, lang)) return code;
         const language = hljs.getLanguage(lang) ? lang : "plaintext";
         return hljs.highlight(code, { language }).value;
       },
@@ -68,6 +75,7 @@
       renderer: {
         code({ text, lang }) {
           const [name = "", ...rest] = (lang ?? "").trim().split(/\s+/);
+          if (Object.hasOwn(WIDGETS, name)) return `<div class="widget rough" data-stroke="#6b4e8d" data-widget="${name}" data-src="${esc(text)}"></div>`;
           const label = rest.join(" ") || name || "text";
           const language = hljs.getLanguage(name) ? name : "plaintext";
           return `<div class="code-block rough" data-stroke="#2d2d2d"><span class="code-tab">${esc(label)}</span><button type="button" class="copy-btn">copy</button><pre><code class="hljs language-${esc(language)}">${text}</code></pre></div>`;
@@ -128,6 +136,9 @@
   $effect(() => {
     void html;
     if (!article) return;
+    const widgets = [...article.querySelectorAll(".widget")].map((target) =>
+      mount(WIDGETS[target.dataset.widget], { target, props: { source: target.dataset.src } })
+    );
     const draw = () => article.querySelectorAll(".rough").forEach(edge);
     draw();
     const observer = new ResizeObserver(draw);
@@ -136,6 +147,7 @@
     return () => {
       observer.disconnect();
       article.removeEventListener("click", on_click);
+      widgets.forEach((widget) => unmount(widget));
     };
   });
 
@@ -265,6 +277,7 @@
     color: inherit;
     padding: 0;
   }
+  .post-body :global(.widget) { margin: 1.9em 0 1.6em; }
   .post-body :global(.code-tab) {
     position: absolute;
     top: -0.85em;

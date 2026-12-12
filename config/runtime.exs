@@ -28,6 +28,14 @@ config :leastrio, Leastrio.NowPlaying,
   client_secret: System.get_env("SPOTIFY_CLIENT_SECRET"),
   refresh_token: System.get_env("SPOTIFY_REFRESH_TOKEN")
 
+config :leastrio, :r2,
+  account_id: System.get_env("R2_ACCOUNT_ID"),
+  bucket: System.get_env("R2_BUCKET"),
+  access_key_id: System.get_env("R2_ACCESS_KEY_ID"),
+  secret_access_key: System.get_env("R2_SECRET_ACCESS_KEY"),
+  public_url: System.get_env("R2_PUBLIC_URL", "https://cdn.leastr.io"),
+  upload_token: System.get_env("UPLOAD_TOKEN")
+
 if config_env() == :prod do
   database_path = System.get_env("DATABASE_PATH") || raise "DATABASE_PATH missing"
   config :leastrio, Leastrio.Repo, database: database_path

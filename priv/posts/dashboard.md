@@ -37,6 +37,13 @@ For example, to read the engine RPM you send *Mode 1* (live data) with the PID f
 - `1A F8` = the actual data bytes
 Each PID has a formula that is defined in the OBD standard. For RPM its `((256 * A) + B) / 4`. Plugging in the example response through this formula we get `((256 * 26) + 248) / 4 = 1726 RPM`.
 
+```bytes
+41 0C 1A F8
+labels: mode PID A B
+RPM = ((256 * A) + B) / 4
+unit: RPM
+```
+
 Standard OBD-II PIDs do not provide the information I wanted (CVT temperature and gear ratio), so I had to look into other ways such as Subaru's *SSM* (Subaru Select Monitor) protocol. SSM is Subaru's proprietary diagnostic system which is used by dealers to access more information from the ECU aswell as perform tests or reprogram modules. Luckily Subaru exposes part of SSM over OBD-II.
 
 The only problem was that it being proprietary a lot of it is undocumented. Thankfully people online have done their own work and made lists of available commands. After lots of trial-and-error I found the right commands alongside the address for my transmission ECU. Once I got all of that sorted out I built a polling loop that grabs every gauge that I wanted, parses the data and then streams it right to my UI layer for real-time updates. Heres an example of how I request the cvt temps:
@@ -49,6 +56,13 @@ The only problem was that it being proprietary a lot of it is undocumented. Than
 {:ok, data} = send_msg(pid, "2210D2")
 <<0x62, 0x10, 0xD2, val>> = Base.decode16!(data)
 cvt_temp = val - 50
+```
+
+```bytes
+62 10 D2 7C
+labels: response id id val
+cvt_temp = val - 50
+unit: °C
 ```
 
 Engine code scanning followed a similar pattern however since that is a Mode 03 OBD-II command it wasnt as difficult. I ship a small SQLite database with the app that maps the diagnostic codes to something people can understand so that the dashboard can show exactly what it means.

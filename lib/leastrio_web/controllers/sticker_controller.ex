@@ -5,10 +5,10 @@ defmodule LeastrioWeb.StickerController do
   import Ecto.Query
 
   plug LeastrioWeb.Plugs.RateLimit,
-       [bucket: :stickers_min, limit: 5, per: 60_000] when action == :create
+       [bucket: :stickers_min, limit: 5, per: 60_000] when action == :place
 
   plug LeastrioWeb.Plugs.RateLimit,
-       [bucket: :stickers_day, limit: 50, per: 86_400_000] when action == :create
+       [bucket: :stickers_day, limit: 50, per: 86_400_000] when action == :place
 
   def get(conn, _params) do
     stickers =

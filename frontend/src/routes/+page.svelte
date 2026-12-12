@@ -59,18 +59,20 @@
   </div>
 
   <RoughBox className="mb-6" strokeColor="#7c6b96" roughness={1.5}>
-    <div class="bg-[#f4eef8] night:bg-[#2a2340] p-4">
-      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[15px] text-[#5d4a78] night:text-[#d8cbe8]">
+    <div class="bg-[#f4eef8] night:bg-[#2a2340] p-5">
+      <div class="text-[#2d2d2d] night:text-[#f0e6ff] leading-relaxed">
+        <p class="text-xl font-black">hi, i'm jacob!</p>
+        <p class="mt-2">i go by leastrio on the internet. i'm a software developer who mostly writes elixir, and i love music. i go to <a href="https://encoreapp.fm/leastrio" target="_blank" rel="noopener" class="relative font-semibold">a lot of concerts<RoughUnderline color="#7c6b96" /></a>.</p>
+        <p class="mt-2">most of my projects are open-source, so check them out on my <a href="https://github.com/Leastrio" target="_blank" rel="noopener" class="relative font-semibold">github<RoughUnderline color="#7c6b96" /></a>!</p>
+      </div>
+ 
+      <div class="mt-4 pt-3 border-t-2 border-dashed border-[#d4c4e4] night:border-[#4a3d66] flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[15px] text-[#5d4a78] night:text-[#d8cbe8]">
         <a href="mailto:jacob@leastr.io" class="hover:underline">
           📫 <span class="hidden sm:inline">jacob@leastr.io</span><span class="sm:hidden">email</span>
         </a>
         <span class="opacity-50" aria-hidden="true">✦</span>
         <a href="https://discord.com/users/256972966833684480" target="_blank" rel="noopener" class="hover:underline">
           💬 <span class="hidden sm:inline">discord: @leastrio</span><span class="sm:hidden">discord</span>
-        </a>
-        <span class="opacity-50" aria-hidden="true">✦</span>
-        <a href="https://github.com/Leastrio" target="_blank" rel="noopener" class="relative">
-          github<RoughUnderline color="#7c6b96" />
         </a>
       </div>
     </div>

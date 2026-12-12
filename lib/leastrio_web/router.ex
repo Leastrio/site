@@ -32,10 +32,21 @@ defmodule LeastrioWeb.Router do
     post "/stickers", StickerController, :place
 
     post "/visit", VisitController, :create
+
+    post "/upload/check", UploadController, :check
+    post "/upload/start", UploadController, :start
+    post "/upload/finish", UploadController, :finish
+    get "/upload/list", UploadController, :list
+    post "/upload/delete", UploadController, :delete
+
+    get "/links", LinkController, :index
+    post "/links", LinkController, :create
+    post "/links/delete", LinkController, :delete
   end
 
   scope "/", LeastrioWeb do
     get "/feed.xml", FeedController, :index
+    get "/s/:name", LinkController, :go
   end
 
   scope "/", LeastrioWeb do

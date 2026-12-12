@@ -1,6 +1,7 @@
 <script>
   import RoughBox from "$lib/components/rough_box.svelte"
   import RoughUnderline from "$lib/components/rough_underline.svelte"
+  import Raccoon404 from "$lib/components/raccoon_404.svelte"
   import { page } from '$app/state';
 </script>
 
@@ -16,12 +17,20 @@
 
   <RoughBox strokeColor="#e88a8a" className="mt-8">
     <div class="bg-[#ffe8e8] night:bg-[#3a2224] px-6 py-8 text-center">
+      {#if page.status === 404}
+        <Raccoon404 />
+      {/if}
       <h1 class="text-3xl font-bold text-[#2d2d2d] night:text-[#ffd6d6]">
         {page.status}
       </h1>
       <p class="mt-2 text-[#5d4e37] night:text-[#e8c4c4]">
-        {page.error.message}
+        {#if page.status === 404}
+          a raccoon dug for <code>{page.url.pathname}</code> and couldn't find it
+        {:else}
+          {page.error.message}
+        {/if}
       </p>
     </div>
   </RoughBox>
 </main>
+
