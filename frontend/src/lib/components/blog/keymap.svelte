@@ -76,25 +76,41 @@
     else if (k.eff === "TL_UPPR") (raise = !raise), (peek = null);
     else if (BASES[k.eff]) base = BASES[k.eff];
   }
+
+  const capColors = "border-[#2d2d2d] bg-[#fff5eb] text-[#2d2d2d] night:border-[#e8e0f0] night:bg-[#2a2238] night:text-[#e8e0f0]";
+  const accColors = "border-[#6b4e8d] bg-[#6b4e8d] text-[#fff5eb] night:border-[#d4b8e8] night:bg-[#d4b8e8] night:text-[#2a2238]";
+
+  function keyClass(k) {
+    const held = (k.eff === "TL_LOWR" && lower) || (k.eff === "TL_UPPR" && raise);
+    const look =
+      k.kind === "none"
+        ? "border-dashed border-[#2d2d2d] bg-transparent opacity-50 night:border-[#e8e0f0]"
+        : `shadow-[2px_2px_0_#f0e8f5] night:shadow-[2px_2px_0_#3a2e4a] ${held ? accColors : capColors} ${k.kind === "fall" ? "opacity-45" : ""}`;
+    return `absolute size-[calc(100cqw/15*0.92)] cursor-pointer border-2 p-px font-mono text-[length:clamp(8px,1.45cqw,12.5px)] leading-[1.1] font-semibold [overflow-wrap:anywhere] ${k.knob ? "rounded-full" : "rounded-[6px_7px_5px_8px]"} ${look}`;
+  }
 </script>
 
-<div class="keymap not-prose">
-  <div class="tabs" role="tablist">
+<div class="not-prose p-4 text-[#2d2d2d] night:text-[#e8e0f0]">
+  <div class="mb-3.5 flex flex-wrap gap-1.5" role="tablist">
     {#each names as name}
-      <button type="button" role="tab" aria-selected={name === active} onclick={() => pick(name)}>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={name === active}
+        class="cursor-pointer rounded-[6px_7px_5px_8px] border-2 px-2.5 py-0.5 font-mono text-xs font-semibold {name === active ? accColors : capColors}"
+        onclick={() => pick(name)}
+      >
         {name}{name === base ? " · base" : ""}
       </button>
     {/each}
   </div>
 
-  <div class="scroll">
-    <div class="board">
+  <div class="overflow-x-auto px-0.5 pt-1 pb-2">
+    <div class="@container relative aspect-[15/6.35] min-w-[520px]">
       {#each keys as k (k.i)}
         <button
           type="button"
-          class="key {k.kind}"
-          class:knob={k.knob}
-          class:held={(k.eff === "TL_LOWR" && lower) || (k.eff === "TL_UPPR" && raise)}
+          class={keyClass(k)}
           style:left="{(k.x / 15) * 100}%"
           style:top="{(k.y / 6.35) * 100}%"
           style:transform={k.rot ? `rotate(${k.rot}deg)` : null}
@@ -104,37 +120,4 @@
     </div>
   </div>
 </div>
-
-<style>
-  .keymap { --ink: #2d2d2d; --cap: #fff5eb; --acc: #6b4e8d; --soft: #f0e8f5; padding: 1em; color: var(--ink); }
-  :global(.night) .keymap { --ink: #e8e0f0; --cap: #2a2238; --acc: #d4b8e8; --soft: #3a2e4a; }
-
-  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .tabs button, .key {
-    font: 600 12px ui-monospace, monospace;
-    color: var(--ink);
-    background: var(--cap);
-    border: 2px solid var(--ink);
-    border-radius: 6px 7px 5px 8px;
-    cursor: pointer;
-  }
-  .tabs button { padding: 2px 10px; }
-  .tabs button[aria-selected="true"], .key.held { background: var(--acc); border-color: var(--acc); color: var(--cap); }
-
-  .scroll { overflow-x: auto; padding: 4px 2px 8px; }
-  .board { position: relative; min-width: 520px; aspect-ratio: 15 / 6.35; container-type: inline-size; }
-  .key {
-    position: absolute;
-    width: calc(100cqw / 15 * 0.92);
-    height: calc(100cqw / 15 * 0.92);
-    padding: 1px;
-    font-size: clamp(8px, 1.45cqw, 12.5px);
-    line-height: 1.1;
-    overflow-wrap: anywhere;
-    box-shadow: 2px 2px 0 var(--soft);
-  }
-  .key.knob { border-radius: 50%; }
-  .key.fall { opacity: 0.45; }
-  .key.none { background: transparent; border-style: dashed; box-shadow: none; opacity: 0.5; }
-</style>
 

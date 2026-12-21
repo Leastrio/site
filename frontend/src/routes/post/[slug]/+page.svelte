@@ -4,100 +4,20 @@
   import RoughUnderline from "$lib/components/rough_underline.svelte"
   import TagChip from "$lib/components/tag_chip.svelte"
   import { tag_style } from "$lib/tags.js";
-  import { Marked } from "marked";
-  import { markedHighlight } from "marked-highlight";
-  import hljs from "highlight.js/lib/core";
   import { focus, toggle_focus } from "$lib/focus.svelte.js";
   import Toc from "$lib/components/toc.svelte";
-  import Keymap from "$lib/components/blog/keymap.svelte";
-  import Bytes from "$lib/components/blog/bytes.svelte";
   import { mount, unmount } from "svelte";
-
-
-  import elixir from "highlight.js/lib/languages/elixir";
-  import nix from "highlight.js/lib/languages/nix";
-  import bash from "highlight.js/lib/languages/bash";
-  import shell from "highlight.js/lib/languages/shell";
-  import rust from "highlight.js/lib/languages/rust";
-  import javascript from "highlight.js/lib/languages/javascript";
-  import typescript from "highlight.js/lib/languages/typescript";
-  import json from "highlight.js/lib/languages/json";
-  import c from "highlight.js/lib/languages/c";
-  import python from "highlight.js/lib/languages/python";
-  import css from "highlight.js/lib/languages/css";
-  import xml from "highlight.js/lib/languages/xml";
-  import ini from "highlight.js/lib/languages/ini";
-  import yaml from "highlight.js/lib/languages/yaml";
-  import diff from "highlight.js/lib/languages/diff";
-  import plaintext from "highlight.js/lib/languages/plaintext";
-
-  hljs.registerLanguage("elixir", elixir);
-  hljs.registerLanguage("nix", nix);
-  hljs.registerLanguage("bash", bash);
-  hljs.registerLanguage("shell", shell);
-  hljs.registerLanguage("rust", rust);
-  hljs.registerLanguage("javascript", javascript);
-  hljs.registerLanguage("typescript", typescript);
-  hljs.registerLanguage("json", json);
-  hljs.registerLanguage("c", c);
-  hljs.registerLanguage("python", python);
-  hljs.registerLanguage("css", css);
-  hljs.registerLanguage("xml", xml);
-  hljs.registerLanguage("ini", ini);
-  hljs.registerLanguage("yaml", yaml);
-  hljs.registerLanguage("diff", diff);
-  hljs.registerLanguage("plaintext", plaintext);
 
   let { data } = $props();
 
-  const WIDGETS = { keymap: Keymap, bytes: Bytes };
-
-  const esc = (s) =>
-    s.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
-
-  const CALLOUTS = {
-    NOTE: { label: "✎ note", stroke: "#4a7c9b" },
-    TIP: { label: "✦ tip", stroke: "#2d8a2d" },
-    WARNING: { label: "⚠ warning", stroke: "#c46a2b" },
-  };
-
-  const marked = new Marked(
-    markedHighlight({
-      emptyLangClass: "hljs",
-      langPrefix: "hljs language-",
-      highlight(code, lang) {
-        if (Object.hasOwn(WIDGETS, lang)) return code;
-        const language = hljs.getLanguage(lang) ? lang : "plaintext";
-        return hljs.highlight(code, { language }).value;
-      },
-    }),
-    {
-      renderer: {
-        code({ text, lang }) {
-          const [name = "", ...rest] = (lang ?? "").trim().split(/\s+/);
-          if (Object.hasOwn(WIDGETS, name)) return `<div class="widget rough" data-stroke="#6b4e8d" data-widget="${name}" data-src="${esc(text)}"></div>`;
-          const label = rest.join(" ") || name || "text";
-          const language = hljs.getLanguage(name) ? name : "plaintext";
-          return `<div class="code-block rough" data-stroke="#2d2d2d"><span class="code-tab">${esc(label)}</span><button type="button" class="copy-btn">copy</button><pre><code class="hljs language-${esc(language)}">${text}</code></pre></div>`;
-        },
-        blockquote({ text, tokens }) {
-          const match = /^\s*\[!(NOTE|TIP|WARNING)\][ \t]*\n?/i.exec(text);
-          if (!match) return `<blockquote>${this.parser.parse(tokens)}</blockquote>`;
-          const kind = match[1].toUpperCase();
-          const callout = CALLOUTS[kind];
-          const body = this.parser.parse(marked.lexer(text.slice(match[0].length)));
-          return `<div class="callout callout-${kind.toLowerCase()} rough" data-stroke="${callout.stroke}"><span class="callout-tape" aria-hidden="true"></span><span class="callout-label">${callout.label}</span>${body}</div>`;
-        },
-        heading({ tokens, depth, text }) {
-          const id = text.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-          return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>`;
-        },
-      },
-    }
+  const WIDGETS = Object.fromEntries(
+    Object.entries(
+      import.meta.glob("/src/lib/components/blog/*.svelte", { eager: true, import: "default" })
+    ).map(([path, component]) => [path.split("/").pop().replace(".svelte", ""), component])
   );
 
-  const found = $derived("content" in data.post);
-  const html = $derived(found ? marked.parse(data.post.content) : "");
+  const found = $derived("html" in data.post);
+  const html = $derived(found ? data.post.html : "");
   const theme = $derived(
     found && data.post.tags.length ? tag_style(data.post.tags[0]) : { bg: "#e8d4f0", text: "#4a3066", stroke: "#6b4e8d" }
   );
@@ -108,9 +28,7 @@
       : ""
   );
 
-  const reading_time = $derived(
-    found ? Math.max(1, Math.ceil(data.post.content.trim().split(/\s+/).length / 225)) : 0
-  );
+  const reading_time = $derived(found ? data.post.reading_time : 0);
 
   let article = $state();
 
@@ -136,9 +54,9 @@
   $effect(() => {
     void html;
     if (!article) return;
-    const widgets = [...article.querySelectorAll(".widget")].map((target) =>
-      mount(WIDGETS[target.dataset.widget], { target, props: { source: target.dataset.src } })
-    );
+    const widgets = [...article.querySelectorAll(".widget")]
+      .filter((target) => WIDGETS[target.dataset.widget])
+      .map((target) => mount(WIDGETS[target.dataset.widget], { target, props: { source: target.dataset.src } }));
     const draw = () => article.querySelectorAll(".rough").forEach(edge);
     draw();
     const observer = new ResizeObserver(draw);
@@ -302,27 +220,29 @@
   }
   .post-body :global(.copy-btn.copied) { background: #b8e6b8; }
 
-  .post-body :global(.hljs-keyword),
-  .post-body :global(.hljs-literal),
-  .post-body :global(.hljs-selector-tag) { color: #c9a0f0; }
-  .post-body :global(.hljs-string),
-  .post-body :global(.hljs-regexp),
-  .post-body :global(.hljs-addition) { color: #b8e6b8; }
-  .post-body :global(.hljs-comment),
-  .post-body :global(.hljs-quote) { color: #8a7f9e; font-style: italic; }
-  .post-body :global(.hljs-number),
-  .post-body :global(.hljs-deletion) { color: #ffb3a7; }
-  .post-body :global(.hljs-title),
-  .post-body :global(.hljs-section) { color: #8fd3ff; }
-  .post-body :global(.hljs-attr),
-  .post-body :global(.hljs-attribute),
-  .post-body :global(.hljs-property),
-  .post-body :global(.hljs-variable),
-  .post-body :global(.hljs-template-variable) { color: #ffd23f; }
-  .post-body :global(.hljs-built_in),
-  .post-body :global(.hljs-type),
-  .post-body :global(.hljs-symbol) { color: #ffd8b8; }
-  .post-body :global(.hljs-meta) { color: #a8d4f0; }
+  .post-body :global([class^="l-keyword"]),
+  .post-body :global(.l-boolean) { color: #c9a0f0; }
+  .post-body :global([class^="l-string"]),
+  .post-body :global([class^="l-character"]),
+  .post-body :global(.l-markup-link-url),
+  .post-body :global([class^="l-diff-plus"]) { color: #b8e6b8; }
+  .post-body :global([class^="l-comment"]) { color: #8a7f9e; font-style: italic; }
+  .post-body :global([class^="l-number"]),
+  .post-body :global([class^="l-diff-minus"]) { color: #ffb3a7; }
+  .post-body :global([class^="l-function"]),
+  .post-body :global([class^="l-markup-heading"]) { color: #8fd3ff; }
+  .post-body :global([class^="l-property"]),
+  .post-body :global([class^="l-variable-member"]),
+  .post-body :global(.l-tag-attribute),
+  .post-body :global(.l-label) { color: #ffd23f; }
+  .post-body :global([class^="l-type"]),
+  .post-body :global([class^="l-module"]),
+  .post-body :global([class^="l-constructor"]),
+  .post-body :global([class^="l-constant"]),
+  .post-body :global(.l-variable-builtin),
+  .post-body :global([class^="l-string-special-symbol"]) { color: #ffd8b8; }
+  .post-body :global([class^="l-attribute"]),
+  .post-body :global([class^="l-keyword-directive"]) { color: #a8d4f0; }
 
   .post-body :global(.callout) {
     margin: 1.9em 0.4em;
@@ -380,3 +300,4 @@
     }
   }
 </style>
+

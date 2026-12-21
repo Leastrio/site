@@ -1,3 +1,16 @@
-# allow crawling everything by default
 User-agent: *
-Disallow:
+Disallow: /.env
+Disallow: /*/.env
+Disallow: /.git/
+Disallow: /.aws/
+Disallow: /backup/
+Disallow: /backups/
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /phpmyadmin/
+Disallow: /pma/
+Disallow: /actuator/
+Disallow: /config.json
+Disallow: /*.sql
+Disallow: /archive

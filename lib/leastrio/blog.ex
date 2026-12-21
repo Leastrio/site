@@ -13,7 +13,7 @@ defmodule Leastrio.Blog do
     posts =
       state
       |> Map.values()
-      |> Enum.map(&Map.drop(&1, [:content]))
+      |> Enum.map(&Map.drop(&1, [:html]))
 
     {:reply, posts, state}
   end
@@ -52,8 +52,14 @@ defmodule Leastrio.Blog do
       date: meta["date"],
       tags: tags,
       summary: summarize(body),
-      content: body
+      reading_time: reading_time(body),
+      html: Leastrio.Blog.Markdown.to_html(body)
     }
+  end
+
+  defp reading_time(body) do
+    words = body |> String.split() |> length()
+    max(1, ceil(words / 225))
   end
 
   defp parse_frontmatter(content) do

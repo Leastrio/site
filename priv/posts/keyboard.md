@@ -7,7 +7,7 @@ tags: [keyboard]
 
 I recently got my Sofle split keyboard working properly, and its already changed a lot in my workflow. The Sofle is a split keyboard with a sort of ortholinear layout. It has 58 keys and 2 rotary encoders, so its not crazy small. I dont have to use layers as often as other keyboards.
 
-![my keyboard](https://cdn.leastr.io/keyboard.webp)
+![my keyboard](https://cdn.leastr.io/image-wubau.webp)
 
 It also has 2 OLED screens. I use the left one to show my current layer, and the right one has a cat animation that shows my WPM.
 

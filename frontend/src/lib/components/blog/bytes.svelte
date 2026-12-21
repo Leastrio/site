@@ -30,55 +30,30 @@
   });
 </script>
 
-<div class="bytes not-prose">
-  <div class="tiles">
+<div class="not-prose p-4 font-mono text-[#2d2d2d] night:text-[#e8e0f0]">
+  <div class="flex flex-wrap gap-2.5">
     {#each values as value, i}
-      <div class="tile">
-        <span class="byte">{hex(value)}</span>
-        <span class="label">{labels[i] ?? ""}</span>
+      <div class="flex flex-col items-center gap-1">
+        <span class="min-w-[2.6em] rounded-[6px_7px_5px_8px] border-2 border-[#2d2d2d] bg-[#fff5eb] px-[0.4em] py-[0.25em] text-center text-[24px] leading-normal font-bold night:border-[#e8e0f0] night:bg-[#2a2238]">{hex(value)}</span>
+        <span class="text-[11px] opacity-70">{labels[i] ?? ""}</span>
       </div>
     {/each}
   </div>
 
   {#if formula}
-    <p class="math">
+    <p class="mt-[1em] mb-[0.6em] text-sm leading-[1.6]">
       {name} = {formula}<br />
-      <strong>= {worked} = <mark>{result ?? "?"}{unit ? ` ${unit}` : ""}</mark></strong>
+      <strong>= {worked} = <mark class="bg-[#ffe8b8] px-1 text-inherit night:bg-[#4a3a20]">{result ?? "?"}{unit ? ` ${unit}` : ""}</mark></strong>
     </p>
   {/if}
 
-  <div class="sliders">
+  <div class="flex flex-wrap gap-x-6 gap-y-2">
     {#each inputs as { label, i }}
-      <label>
+      <label class="flex flex-[1_1_180px] flex-col text-xs">
         <span>{label} = {values[i]} (0x{hex(values[i])})</span>
-        <input type="range" min="0" max="255" bind:value={values[i]} />
+        <input type="range" min="0" max="255" bind:value={values[i]} class="accent-[#6b4e8d] night:accent-[#d4b8e8]" />
       </label>
     {/each}
   </div>
 </div>
-
-<style>
-  .bytes { --ink: #2d2d2d; --cap: #fff5eb; --acc: #6b4e8d; --mark: #ffe8b8; padding: 1em; color: var(--ink); font-family: ui-monospace, monospace; }
-  :global(.night) .bytes { --ink: #e8e0f0; --cap: #2a2238; --acc: #d4b8e8; --mark: #4a3a20; }
-
-  .tiles { display: flex; flex-wrap: wrap; gap: 10px; }
-  .tile { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-  .byte {
-    min-width: 2.6em;
-    padding: 0.25em 0.4em;
-    text-align: center;
-    font: 700 24px ui-monospace, monospace;
-    background: var(--cap);
-    border: 2px solid var(--ink);
-    border-radius: 6px 7px 5px 8px;
-  }
-  .label { font-size: 11px; opacity: 0.7; }
-
-  .math { margin: 1em 0 0.6em; font-size: 14px; line-height: 1.6; }
-  .math mark { background: var(--mark); color: inherit; padding: 0 4px; }
-
-  .sliders { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-  .sliders label { display: flex; flex-direction: column; flex: 1 1 180px; font-size: 12px; }
-  .sliders input { accent-color: var(--acc); }
-</style>
 

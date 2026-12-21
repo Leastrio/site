@@ -45,7 +45,27 @@ defmodule Leastrio.MixProject do
       {:bandit, "~> 1.5"},
       {:ecto_sql, "~> 3.0"},
       {:ecto_sqlite3, "~> 0.17"},
-      {:req, "~> 0.5"}
+      {:req, "~> 0.5"},
+      {:mdex, "~> 0.15"},
+      {:lumis_wasm_bash, "~> 0.26"},
+      {:lumis_wasm_c, "~> 0.26"},
+      {:lumis_wasm_comment, "~> 0.26"},
+      {:lumis_wasm_css, "~> 0.26"},
+      {:lumis_wasm_diff, "~> 0.26"},
+      {:lumis_wasm_elixir, "~> 0.26"},
+      {:lumis_wasm_erlang, "~> 0.26"},
+      {:lumis_wasm_haskell, "~> 0.26"},
+      {:lumis_wasm_ini, "~> 0.26"},
+      {:lumis_wasm_javascript, "~> 0.26"},
+      {:lumis_wasm_json, "~> 0.26"},
+      {:lumis_wasm_markdown, "~> 0.26"},
+      {:lumis_wasm_markdown_inline, "~> 0.26"},
+      {:lumis_wasm_nix, "~> 0.26"},
+      {:lumis_wasm_python, "~> 0.26"},
+      {:lumis_wasm_rust, "~> 0.26"},
+      {:lumis_wasm_typescript, "~> 0.26"},
+      {:lumis_wasm_xml, "~> 0.26"},
+      {:lumis_wasm_yaml, "~> 0.26"}
     ]
   end
 

@@ -17,7 +17,7 @@ My original idea was simple: to just display a few stats on a small screen.
 
 But as most projects I ended up adding a few more features like engine code scanning and full controls for auxiliary off-road lights.
 
-![the gauges](https://cdn.leastr.io/gauges.webp)
+![the gauges](https://cdn.leastr.io/image-k3ezc.webp)
 
 ## Tech Stack
 I chose to build this project using Elixir as much as possible because im the most familiar with it. Even though Elixir is typically known for its strengths in distributed systems, it is quite capable in embedded aswell.
@@ -83,7 +83,7 @@ Each time a button is pressed on the dashboard the Pi builds a payload and sends
 
 I decided to have the microcontroller act as a "dumb" controller where it only executes commannd it receives. For example, if the Pi sets brightness while the lights are off, the state is stored on the board but not applied until the lights are turned on again, at which point the new brightness setting is used.
 
-![aux light buttons](https://cdn.leastr.io/lights.webp)
+![aux light controller](https://cdn.leastr.io/image-y3oyq.webp)
 
 ---
 
